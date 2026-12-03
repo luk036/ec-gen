@@ -61,6 +61,11 @@ def ehr_gen(n: int) -> Generator[int, None, None]:
         swap 0 and 2
         swap 0 and 1
         swap 0 and 2
+
+        ``ehr_gen(n)`` yields ``n! - 1`` swaps:
+
+        >>> [len(list(ehr_gen(n))) for n in range(1, 5)]
+        [0, 1, 5, 23]
     """
     if n < 2:
         return

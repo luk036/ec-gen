@@ -69,6 +69,13 @@ def set_bipart(num: int) -> Generator[int, None, None]:
         [0, 1, 1, 1, 0] : Move 2 from B0 to B1
         [0, 1, 0, 1, 0] : Move 3 from B1 to B0
         [0, 0, 0, 1, 0] : Move 2 from B1 to B0
+
+        Small inputs (``num < 3``) yield nothing:
+
+        >>> list(set_bipart(2))
+        []
+        >>> len(list(set_bipart(4)))
+        6
     """
     yield from gen0(num)
 

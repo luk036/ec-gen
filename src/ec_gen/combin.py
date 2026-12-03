@@ -108,6 +108,17 @@ def emk_comb_gen(n: int, k: int) -> Generator[tuple[int, int], None, None]:
         swap 0 and 1
         swap 1 and 2
         swap 2 and 3
+
+        The number of swaps is ``C(n, k) - 1`` for every valid ``(n, k)``:
+
+        >>> all(
+        ...     len(list(emk_comb_gen(n, k))) == comb(n, k) - 1
+        ...     for n in range(2, 8)
+        ...     for k in range(1, n)
+        ... )
+        True
+        >>> list(emk_comb_gen(3, 3))
+        []
     """
     if k >= n or k <= 0:
         return

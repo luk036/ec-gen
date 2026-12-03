@@ -91,6 +91,16 @@ def set_partition(n: int, k: int) -> Generator:
         [0, 1, 1, 1, 0] : Move 2 from block 0 to 1
         [0, 1, 0, 1, 0] : Move 3 from block 1 to 0
         [0, 0, 0, 1, 0] : Move 2 from block 1 to 0
+
+        Each partition is visited once, so the number of moves is
+        ``S(n, k) - 1``:
+
+        >>> all(
+        ...     len(list(set_partition(n, k))) == stirling2nd(n, k) - 1
+        ...     for n in range(2, 8)
+        ...     for k in range(2, n)
+        ... )
+        True
     """
     if k % 2 == 0:
         yield from gen0_even(n, k)
